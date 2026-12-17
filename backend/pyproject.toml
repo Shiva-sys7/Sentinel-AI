@@ -1,0 +1,59 @@
+[project]
+name = "sentinel-backend"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.121",
+  "uvicorn[standard]>=0.32",
+  "sqlalchemy[asyncio]>=2.0.36",
+  "asyncpg>=0.30",
+  "alembic>=1.14",
+  "pydantic-settings>=2.6",
+  "anthropic>=2.22,<3",
+  "argon2-cffi>=23.1",
+  "numpy>=2.1",
+  "httpx>=0.28",
+  "prometheus-client>=0.21",
+  "structlog>=24.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "pytest-cov>=6", "httpx2", "pytest-asyncio>=1.0", "ruff>=0.8", "mypy>=1.13", "asyncpg-stubs>=0.30"]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*", "evals*"]
+
+[tool.setuptools.package-data]
+"app.demo" = ["runbooks.md"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC", "S", "SIM", "RUF"]
+ignore = ["B008", "S311", "RUF001"]
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+"app/demo/scenarios.py" = ["E501"]
+"migrations/*" = ["E501"]
+"evals/*" = ["S"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["app"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["app"]
+concurrency = ["greenlet", "thread"]
+omit = ["app/seed.py"]

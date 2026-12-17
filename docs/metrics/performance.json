@@ -1,0 +1,90 @@
+{
+  "environment": {
+    "cpus": 2,
+    "python": "3.13.18",
+    "postgres": "16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+    "note": "One API process, one worker process, Postgres and the load generator all share this machine. Postgres runs with default settings, including fsync."
+  },
+  "steady_500_alerts_per_second": {
+    "alerts": 15050,
+    "http": {
+      "requests": 1500,
+      "failed": 0,
+      "requests_per_second": 50,
+      "latency_ms": {
+        "p50": 11,
+        "p97_5": 26,
+        "p99": 29,
+        "max": 51
+      }
+    },
+    "alert_to_incident_ms": {
+      "p50": 27,
+      "p95": 39,
+      "p99": 101
+    }
+  },
+  "flood_batches_of_100": {
+    "alerts": 451500,
+    "alerts_per_second": 15050,
+    "http": {
+      "requests": 4507,
+      "failed": 0,
+      "requests_per_second": 150,
+      "latency_ms": {
+        "p50": 52,
+        "p97_5": 74,
+        "p99": 92,
+        "max": 140
+      }
+    },
+    "seconds_to_clear_backlog": 2.57,
+    "alert_to_incident_ms": {
+      "p50": 392,
+      "p95": 2700,
+      "p99": 2795
+    }
+  },
+  "reads": {
+    "alerts_in_database": 509950,
+    "alerts_in_the_opened_incident": 291400,
+    "incident_list": {
+      "requests": 6824,
+      "failed": 0,
+      "requests_per_second": 455,
+      "latency_ms": {
+        "p50": 21,
+        "p97_5": 28,
+        "p99": 30,
+        "max": 59
+      }
+    },
+    "incident_alerts_page": {
+      "requests": 4767,
+      "failed": 0,
+      "requests_per_second": 318,
+      "latency_ms": {
+        "p50": 31,
+        "p97_5": 40,
+        "p99": 43,
+        "max": 65
+      }
+    },
+    "incident_detail": {
+      "requests": 2650,
+      "failed": 0,
+      "requests_per_second": 176,
+      "latency_ms": {
+        "p50": 55,
+        "p97_5": 85,
+        "p99": 110,
+        "max": 126
+      }
+    }
+  },
+  "integrity": {
+    "alerts_sent": 509950,
+    "alerts_in_incidents": 509950,
+    "dead_jobs": 0
+  }
+}

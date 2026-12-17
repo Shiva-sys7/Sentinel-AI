@@ -1,0 +1,146 @@
+{
+  "data": {
+    "source": "synthetic, see backend/app/demo/scenarios.py",
+    "dev_worlds": 40,
+    "test_worlds": 200
+  },
+  "correlation": {
+    "fingerprint_only": {
+      "precision": 0.947,
+      "recall": 0.216,
+      "f1": 0.352,
+      "noise_reduction": 0.89,
+      "incidents_per_fault": 6.62,
+      "alerts": 67076,
+      "incidents": 7366
+    },
+    "group_by_service": {
+      "precision": 0.899,
+      "recall": 0.447,
+      "f1": 0.597,
+      "noise_reduction": 0.94,
+      "incidents_per_fault": 2.837,
+      "alerts": 67076,
+      "incidents": 4036
+    },
+    "sentinel": {
+      "precision": 0.842,
+      "recall": 0.887,
+      "f1": 0.864,
+      "noise_reduction": 0.954,
+      "incidents_per_fault": 1.29,
+      "alerts": 67076,
+      "incidents": 3089
+    },
+    "without_text": {
+      "precision": 0.837,
+      "recall": 0.89,
+      "f1": 0.862,
+      "noise_reduction": 0.955,
+      "incidents_per_fault": 1.295,
+      "alerts": 67076,
+      "incidents": 3038
+    },
+    "without_topology": {
+      "precision": 0.626,
+      "recall": 0.957,
+      "f1": 0.757,
+      "noise_reduction": 0.976,
+      "incidents_per_fault": 1.107,
+      "alerts": 67076,
+      "incidents": 1635
+    },
+    "without_recency": {
+      "precision": 0.887,
+      "recall": 0.696,
+      "f1": 0.78,
+      "noise_reduction": 0.947,
+      "incidents_per_fault": 1.931,
+      "alerts": 67076,
+      "incidents": 3553
+    }
+  },
+  "root_cause": {
+    "n": 800,
+    "first_alert": 0.814,
+    "loudest_service": 0.77,
+    "sentinel": 0.864
+  },
+  "retrieval": {
+    "embedder": "local-hash-512",
+    "text": {
+      "keyword": {
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mrr": 1.0,
+        "n": 24
+      },
+      "paraphrase": {
+        "recall_at_1": 0.333,
+        "recall_at_3": 0.583,
+        "mrr": 0.456,
+        "n": 24
+      },
+      "all": {
+        "recall_at_1": 0.667,
+        "recall_at_3": 0.792,
+        "mrr": 0.728,
+        "n": 48
+      }
+    },
+    "vector": {
+      "keyword": {
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mrr": 1.0,
+        "n": 24
+      },
+      "paraphrase": {
+        "recall_at_1": 0.375,
+        "recall_at_3": 0.542,
+        "mrr": 0.462,
+        "n": 24
+      },
+      "all": {
+        "recall_at_1": 0.688,
+        "recall_at_3": 0.771,
+        "mrr": 0.731,
+        "n": 48
+      }
+    },
+    "hybrid": {
+      "keyword": {
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mrr": 1.0,
+        "n": 24
+      },
+      "paraphrase": {
+        "recall_at_1": 0.417,
+        "recall_at_3": 0.542,
+        "mrr": 0.5,
+        "n": 24
+      },
+      "all": {
+        "recall_at_1": 0.708,
+        "recall_at_3": 0.771,
+        "mrr": 0.75,
+        "n": 48
+      }
+    }
+  },
+  "runbook_suggestions": {
+    "incidents": 3089,
+    "incidents_with_a_fitting_runbook": 1611,
+    "always": {
+      "shown": 3089,
+      "precision": 0.479,
+      "coverage": 0.919
+    },
+    "with_cutoff": {
+      "shown": 1888,
+      "precision": 0.783,
+      "coverage": 0.917
+    }
+  }
+}

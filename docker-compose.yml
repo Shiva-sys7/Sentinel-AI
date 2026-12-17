@@ -1,0 +1,48 @@
+x-backend: &backend
+  build: ./backend
+  environment:
+    SENTINEL_DATABASE_URL: postgresql+asyncpg://sentinel:sentinel@db:5432/sentinel
+    SENTINEL_DEMO_MODE: "true"
+    SENTINEL_COOKIE_SECURE: "false" # local http only; leave it on behind https
+    SENTINEL_ANTHROPIC_API_KEY: ${SENTINEL_ANTHROPIC_API_KEY:-}
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: sentinel
+      POSTGRES_PASSWORD: sentinel
+      POSTGRES_DB: sentinel
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sentinel -h 127.0.0.1"]
+      interval: 2s
+      retries: 30
+
+  setup:
+    <<: *backend
+    command: sh -c "alembic upgrade head && python -m app.seed"
+    depends_on:
+      db: { condition: service_healthy }
+
+  api:
+    <<: *backend
+    restart: unless-stopped
+    depends_on:
+      setup: { condition: service_completed_successfully }
+
+  worker:
+    <<: *backend
+    command: python -m app.worker
+    restart: unless-stopped
+    stop_grace_period: 65s # lets running jobs finish
+    depends_on:
+      setup: { condition: service_completed_successfully }
+
+  web:
+    build: ./frontend
+    ports: ["8080:8080"]
+    depends_on: [api]
+
+volumes:
+  pgdata:
